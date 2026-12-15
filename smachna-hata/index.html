@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Смачна Хата — автентична українська кухня в Києві. Електронне меню, доставка, бронювання столиків.">
+  <title>Смачна Хата | Smachna Hata — Українська кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo">
+        <span class="logo__icon">🍃</span>
+        <span class="logo__text">
+          <span class="logo__name" data-i18n="logo">Смачна Хата</span>
+          <span class="logo__tag" data-i18n="tagline">українська кухня</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav__link active" data-i18n="nav_home">Головна</a>
+        <a href="#menu" class="nav__link" data-i18n="nav_menu">Меню</a>
+        <a href="#about" class="nav__link" data-i18n="nav_about">Про нас</a>
+        <a href="#reservation" class="nav__link" data-i18n="nav_reservation">Бронювання</a>
+        <a href="#delivery" class="nav__link" data-i18n="nav_delivery">Доставка</a>
+        <a href="#reviews" class="nav__link" data-i18n="nav_reviews">Відгуки</a>
+        <a href="#contacts" class="nav__link" data-i18n="nav_contacts">Контакти</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="lang-switch" id="langSwitch" aria-label="Switch language">
+          <span class="lang-switch__current">UA</span>
+        </button>
+        <button class="cart-btn" id="cartBtn" aria-label="Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+            <path d="M6 6L5 3H2"/>
+          </svg>
+          <span class="cart-btn__count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <p class="hero__eyebrow" data-i18n="hero_eyebrow">З душею і традиціями</p>
+      <h1 class="hero__title" data-i18n="hero_title">Справжня українська кухня<br>у серці Києва</h1>
+      <p class="hero__subtitle" data-i18n="hero_subtitle">Домашні рецепти, свіжі продукти та атмосфера, в яку хочеться повертатися</p>
+      <div class="hero__cta">
+        <a href="#menu" class="btn btn--primary" data-i18n="hero_cta_menu">Дивитися меню</a>
+        <a href="#reservation" class="btn btn--outline" data-i18n="hero_cta_book">Забронювати стіл</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <div class="container features__grid">
+      <div class="feature">
+        <div class="feature__icon">🍲</div>
+        <h3 data-i18n="feat1_title">Домашні рецепти</h3>
+        <p data-i18n="feat1_text">Страви за бабусиними рецептами з натуральних продуктів</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🚚</div>
+        <h3 data-i18n="feat2_title">Швидка доставка</h3>
+        <p data-i18n="feat2_text">Доставляємо гарячі страви по Києву за 45–60 хвилин</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🌿</div>
+        <h3 data-i18n="feat3_title">Свіжі продукти</h3>
+        <p data-i18n="feat3_text">Щодня завозимо овочі, м’ясо та молочку від перевірених фермерів</p>
+      </div>
+      <div class="feature">
+        <div class="feature__icon">🏠</div>
+        <h3 data-i18n="feat4_title">Затишна атмосфера</h3>
+        <p data-i18n="feat4_text">Дерев’яний інтер’єр, жива музика та тепло родинного вогнища</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow" data-i18n="menu_eyebrow">Електронне меню</p>
+        <h2 class="section__title" data-i18n="menu_title">Наші страви</h2>
+        <p class="section__desc" data-i18n="menu_desc">Оберіть улюблені страви та додайте їх до кошика</p>
+      </div>
+
+      <div class="menu-filters" id="menuFilters">
+        <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Усе</button>
+        <button class="filter-btn" data-filter="soups" data-i18n="filter_soups">Перші</button>
+        <button class="filter-btn" data-filter="mains" data-i18n="filter_mains">Другі</button>
+        <button class="filter-btn" data-filter="salads" data-i18n="filter_salads">Салати</button>
+        <button class="filter-btn" data-filter="sides" data-i18n="filter_sides">Гарніри</button>
+        <button class="filter-btn" data-filter="desserts" data-i18n="filter_desserts">Десерти</button>
+        <button class="filter-btn" data-filter="drinks" data-i18n="filter_drinks">Напої</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Items rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div class="container about__grid">
+      <div class="about__image">
+        <div class="about__img-placeholder">
+          <span>🏡</span>
+          <p data-i18n="about_img_caption">Наша світлиця</p>
+        </div>
+      </div>
+      <div class="about__content">
+        <p class="section__eyebrow" data-i18n="about_eyebrow">Наша історія</p>
+        <h2 class="section__title" data-i18n="about_title">Смачна Хата — місце, де смак має душу</h2>
+        <p data-i18n="about_p1">У 2018 році ми відкрили двері невеликої хатинки на Андріївському узвозі, щоб ділитися справжньою українською кухнею. Рецепти передавалися з покоління в покоління — від бабусі Галини, яка вчила нас варити борщ «як треба».</p>
+        <p data-i18n="about_p2">Сьогодні «Смачна Хата» — це затишний ресторан на 60 місць, де готують з любов’ю, використовують лише свіжі продукти та зберігають традиції. Ми віримо, що найкраща їжа — та, що об’єднує родину за одним столом.</p>
+        <div class="about__stats">
+          <div class="stat">
+            <span class="stat__num">8+</span>
+            <span class="stat__label" data-i18n="stat1">років</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">120+</span>
+            <span class="stat__label" data-i18n="stat2">страв</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">15к+</span>
+            <span class="stat__label" data-i18n="stat3">гостей на рік</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section class="section reservation" id="reservation">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow" data-i18n="res_eyebrow">Забронюйте столик</p>
+        <h2 class="section__title" data-i18n="res_title">Бронювання</h2>
+        <p class="section__desc" data-i18n="res_desc">Залиште заявку — ми підтвердимо бронювання протягом 15 хвилин</p>
+      </div>
+
+      <form class="form form--card" id="reservationForm">
+        <div class="form__row">
+          <div class="form__group">
+            <label for="res-name" data-i18n="label_name">Ваше ім’я</label>
+            <input type="text" id="res-name" name="name" required placeholder="Олена">
+          </div>
+          <div class="form__group">
+            <label for="res-phone" data-i18n="label_phone">Телефон</label>
+            <input type="tel" id="res-phone" name="phone" required placeholder="+380 XX XXX XX XX">
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="form__group">
+            <label for="res-date" data-i18n="label_date">Дата</label>
+            <input type="date" id="res-date" name="date" required>
+          </div>
+          <div class="form__group">
+            <label for="res-time" data-i18n="label_time">Час</label>
+            <input type="time" id="res-time" name="time" required>
+          </div>
+          <div class="form__group">
+            <label for="res-guests" data-i18n="label_guests">Кількість гостей</label>
+            <select id="res-guests" name="guests" required>
+              <option value="1">1</option>
+              <option value="2" selected>2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form__group">
+          <label for="res-comment" data-i18n="label_comment">Коментар (необов’язково)</label>
+          <textarea id="res-comment" name="comment" rows="3" placeholder="День народження, алергії..."></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" data-i18n="btn_reserve">Забронювати столик</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Delivery -->
+  <section class="section delivery" id="delivery">
+    <div class="container delivery__grid">
+      <div class="delivery__content">
+        <p class="section__eyebrow" data-i18n="del_eyebrow">Доставка та самовивіз</p>
+        <h2 class="section__title" data-i18n="del_title">Замовляйте додому або заберіть самі</h2>
+        <ul class="delivery__list">
+          <li>
+            <strong data-i18n="del1_title">Доставка по Києву</strong>
+            <span data-i18n="del1_text">45–60 хв • від 300 ₴ безкоштовно від 800 ₴</span>
+          </li>
+          <li>
+            <strong data-i18n="del2_title">Самовивіз</strong>
+            <span data-i18n="del2_text">Знижка 10% • готове за 25–35 хвилин</span>
+          </li>
+          <li>
+            <strong data-i18n="del3_title">Години роботи доставки</strong>
+            <span data-i18n="del3_text">Щодня 11:00 – 22:00</span>
+          </li>
+        </ul>
+        <a href="#menu" class="btn btn--primary" data-i18n="del_cta">Замовити зараз</a>
+      </div>
+      <div class="delivery__card">
+        <div class="delivery__icon">🛵</div>
+        <h3 data-i18n="del_card_title">Як замовити</h3>
+        <ol>
+          <li data-i18n="del_step1">Оберіть страви в меню</li>
+          <li data-i18n="del_step2">Додайте їх у кошик</li>
+          <li data-i18n="del_step3">Оформіть замовлення</li>
+          <li data-i18n="del_step4">Очікуйте кур’єра або заберіть самі</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" id="reviews">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow" data-i18n="rev_eyebrow">Що кажуть гості</p>
+        <h2 class="section__title" data-i18n="rev_title">Відгуки</h2>
+      </div>
+      <div class="reviews__grid">
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text" data-i18n="rev1_text">«Найкращий борщ у Києві! Відчувається, що готують з душею. Атмосфера — як у бабусі в селі.»</p>
+          <div class="review-card__author">
+            <strong>Оксана М.</strong>
+            <span>Google</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text" data-i18n="rev2_text">«Вареники просто неймовірні. Замовляємо доставку майже щотижня. Завжди гаряче і смачно.»</p>
+          <div class="review-card__author">
+            <strong>Андрій К.</strong>
+            <span>Instagram</span>
+          </div>
+        </article>
+        <article class="review-card">
+          <div class="review-card__stars">★★★★★</div>
+          <p class="review-card__text" data-i18n="rev3_text">«Святкували день народження. Все організували чудово, персонал дуже уважний. Рекомендую!»</p>
+          <div class="review-card__author">
+            <strong>Марія Л.</strong>
+            <span>Facebook</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="section contacts" id="contacts">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow" data-i18n="con_eyebrow">Зв’яжіться з нами</p>
+        <h2 class="section__title" data-i18n="con_title">Контакти</h2>
+      </div>
+      <div class="contacts__grid">
+        <div class="contacts__info">
+          <div class="contact-item">
+            <span class="contact-item__icon">📍</span>
+            <div>
+              <strong data-i18n="con_address_label">Адреса</strong>
+              <p data-i18n="con_address">м. Київ, вул. Андріївський узвіз, 15</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item__icon">📞</span>
+            <div>
+              <strong data-i18n="con_phone_label">Телефон</strong>
+              <p><a href="tel:+380441234567">+380 44 123 45 67</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item__icon">✉️</span>
+            <div>
+              <strong data-i18n="con_email_label">Email</strong>
+              <p><a href="mailto:hello@smachnahata.ua">hello@smachnahata.ua</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item__icon">🕐</span>
+            <div>
+              <strong data-i18n="con_hours_label">Години роботи</strong>
+              <p data-i18n="con_hours">Щодня: 11:00 – 23:00</p>
+            </div>
+          </div>
+          <div class="contacts__social">
+            <a href="#" class="social-link" aria-label="Instagram">Instagram</a>
+            <a href="#" class="social-link" aria-label="Facebook">Facebook</a>
+            <a href="#" class="social-link" aria-label="Telegram">Telegram</a>
+          </div>
+        </div>
+        <div class="contacts__map">
+          <iframe
+            src="https://www.openstreetmap.org/export/embed.html?bbox=30.513%2C50.458%2C30.520%2C50.462&layer=mapnik&marker=50.460%2C30.5165"
+            width="100%"
+            height="100%"
+            style="border:0; border-radius: 16px; min-height: 320px;"
+            loading="lazy"
+            title="Карта ресторану">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__icon">🍃</span>
+        <span data-i18n="logo">Смачна Хата</span>
+      </div>
+      <p class="footer__copy">
+        © Бабенко Анна, 2026 · <a href="mailto:ann280883@gmail.com">ann280883@gmail.com</a>
+      </p>
+      <p class="footer__note" data-i18n="footer_note">Сайт розроблено Бабенко Анна</p>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart">
+    <div class="cart__header">
+      <h3 data-i18n="cart_title">Ваш кошик</h3>
+      <button class="cart__close" id="cartClose" aria-label="Close">&times;</button>
+    </div>
+    <div class="cart__items" id="cartItems">
+      <p class="cart__empty" data-i18n="cart_empty">Кошик порожній</p>
+    </div>
+    <div class="cart__footer">
+      <div class="cart__total">
+        <span data-i18n="cart_total">Разом:</span>
+        <strong id="cartTotal">0 ₴</strong>
+      </div>
+      <button class="btn btn--primary btn--full" id="checkoutBtn" data-i18n="cart_checkout" disabled>Оформити замовлення</button>
+    </div>
+  </aside>
+
+  <!-- Order Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button class="modal__close" id="orderClose">&times;</button>
+      <h3 data-i18n="order_title">Оформлення замовлення</h3>
+      <form id="orderForm">
+        <div class="form__group">
+          <label for="order-name" data-i18n="label_name">Ваше ім’я</label>
+          <input type="text" id="order-name" required>
+        </div>
+        <div class="form__group">
+          <label for="order-phone" data-i18n="label_phone">Телефон</label>
+          <input type="tel" id="order-phone" required placeholder="+380 XX XXX XX XX">
+        </div>
+        <div class="form__group">
+          <label for="order-type" data-i18n="label_type">Тип отримання</label>
+          <select id="order-type" required>
+            <option value="delivery" data-i18n="opt_delivery">Доставка</option>
+            <option value="pickup" data-i18n="opt_pickup">Самовивіз</option>
+          </select>
+        </div>
+        <div class="form__group" id="addressGroup">
+          <label for="order-address" data-i18n="label_address">Адреса доставки</label>
+          <input type="text" id="order-address" placeholder="вул., будинок, квартира">
+        </div>
+        <div class="form__group">
+          <label for="order-comment" data-i18n="label_comment">Коментар</label>
+          <textarea id="order-comment" rows="2"></textarea>
+        </div>
+        <div class="order-summary" id="orderSummary"></div>
+        <button type="submit" class="btn btn--primary btn--full" data-i18n="btn_submit_order">Надіслати замовлення</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
